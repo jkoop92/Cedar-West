@@ -47,6 +47,9 @@ function wireLeadForm(formId, statusId, buttonId) {
         if (window.gtag) {
           window.gtag('event', 'generate_lead', { form_id: formId });
         }
+        if (window.fbq) {
+          window.fbq('track', 'Lead');
+        }
       } else {
         const data = await response.json().catch(() => null);
         const msg = data && data.errors ? data.errors.map((err) => err.message).join(', ') : null;
